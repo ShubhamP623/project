@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Facts - Solar Wonder Voyage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0b0b2d, #1a1a4a, #2d1a4a);
+            color: white;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-bar {
+            max-width: 500px;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .fact-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #4ecdc4;
+        }
+
+        .fact-content {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .fact-source {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .featured-fact {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(78, 205, 196, 0.2));
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .featured-fact .fact-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .featured-fact .fact-content {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+
+        .quiz-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .quiz-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #4ecdc4;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .quiz-option.correct {
+            background: rgba(76, 175, 80, 0.3);
+            border: 1px solid #4CAF50;
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(244, 67, 54, 0.3);
+            border: 1px solid #F44336;
+        }
+
+        .quiz-result {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-fact {
+                padding: 25px;
+            }
+            
+            .featured-fact .fact-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Solar System Facts</h1>
+            <p class="subtitle">Discover amazing and mind-blowing facts about our cosmic neighborhood</p>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for facts...">
+            </div>
+            
+            <div class="categories">
+                <button class="category-btn active" data-category="all">All Facts</button>
+                <button class="category-btn" data-category="planets">Planets</button>
+                <button class="category-btn" data-category="sun">The Sun</button>
+                <button class="category-btn" data-category="moons">Moons</button>
+                <button class="category-btn" data-category="space">Space Phenomena</button>
+                <button class="category-btn" data-category="history">Space History</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="facts-grid" id="factsContainer">
+                <!-- Featured Fact -->
+                <div class="fact-card featured-fact" data-category="space">
+                    <div class="fact-icon">🌌</div>
+                    <h2 class="fact-title">Our Solar System's Incredible Journey</h2>
+                    <p class="fact-content">Our entire solar system is traveling at an average velocity of 828,000 km/h (514,000 mph) as it orbits the center of the Milky Way galaxy. Even at this incredible speed, it still takes about <span class="highlight">230 million years</span> to complete one orbit around the galactic center.</p>
+                    <p class="fact-source">Source: NASA Solar System Exploration</p>
+                </div>
+                
+                <!-- Regular Facts -->
+                <div class="fact-card" data-category="sun">
+                    <div class="fact-icon">☀️</div>
+                    <h3 class="fact-title">The Sun's Dominant Mass</h3>
+                    <p class="fact-content">The Sun accounts for <span class="highlight">99.86%</span> of the total mass in our entire solar system. All the planets, moons, asteroids, and comets combined make up just 0.14% of the solar system's mass.</p>
+                    <p class="fact-source">Source: NASA</p>
+                </div>
+                
+                <div class="fact-card" data-category="planets">
+                    <div class="fact-icon">🪐</div>
+                    <h3 class="fact-title">Saturn's Low Density</h3>
+                    <p class="fact-content">Saturn has such a low density that it would actually float if you could find a body of water large enough to place it in. Its density is only about 0.687 g/cm³, which is less than water's density of 1 g/cm³.</p>
+                    <p class="fact-source">Source: NASA Jet Propulsion Laboratory</p>
+                </div>
+                
+                <div class="fact-card" data-category="moons">
+                    <div class="fact-icon">🌕</div>
+                    <h3 class="fact-title">Jupiter's Many Moons</h3>
+                    <p class="fact-content">Jupiter has at least <span class="highlight">95 moons</span>, making it the planet with the most known natural satellites in our solar system. The four largest (Io, Europa, Ganymede, and Callisto) are called the Galilean moons.</p>
+                    <p class="fact-source">Source: International Astronomical Union</p>
+                </div>
+                
+                <div class="fact-card" data-category="space">
+                    <div class="fact-icon">🌠</div>
+                    <h3 class="fact-title">The Great Red Spot</h3>
+                    <p class="fact-content">Jupiter's Great Red Spot is a gigantic storm that has been raging for at least <span class="highlight">400 years</span>. This anticyclonic storm is so large that three Earths could fit inside it, though it has been shrinking in recent decades.</p>
+                    <p class="fact-source">Source: NASA Hubble Space Telescope</p>
+                </div>
+                
+                <div class="fact-card" data-category="planets">
+                    <div class="fact-icon">🪐</div>
+                    <h3 class="fact-title">Venus: The Hottest Planet</h3>
+                    <p class="fact-content">Despite Mercury being closer to the Sun, Venus is actually the hottest planet in our solar system with surface temperatures reaching <span class="highlight">465°C (870°F)</span>. This is due to its thick atmosphere of carbon dioxide and sulfuric acid clouds that create a powerful greenhouse effect.</p>
+                    <p class="fact-source">Source: NASA Planetary Fact Sheet</p>
+                </div>
+                
+                <div class="fact-card" data-category="history">
+                    <div class="fact-icon">🚀</div>
+                    <h3 class="fact-title">Voyager's Golden Record</h3>
+                    <p class="fact-content">The Voyager spacecraft carry a Golden Record containing sounds and images selected to portray the diversity of life and culture on Earth. This record is intended for any intelligent extraterrestrial life form who may find it.</p>
+                    <p class="fact-source">Source: NASA Voyager Mission</p>
+                </div>
+                
+                <div class="fact-card" data-category="moons">
+                    <div class="fact-icon">🌑</div>
+                    <h3 class="fact-title">Titan's Thick Atmosphere</h3>
+                    <p class="fact-content">Saturn's moon Titan is the only moon in the solar system with a substantial atmosphere. Its atmosphere is even thicker than Earth's and is composed primarily of nitrogen, similar to our own planet.</p>
+                    <p class="fact-source">Source: NASA Cassini Mission</p>
+                </div>
+                
+                <div class="fact-card" data-category="space">
+                    <div class="fact-icon">☄️</div>
+                    <h3 class="fact-title">The Oort Cloud</h3>
+                    <p class="fact-content">The Oort Cloud is a theoretical spherical cloud of predominantly icy planetesimals believed to surround the Sun at distances ranging from 2,000 to 200,000 AU. It is the source of long-period comets.</p>
+                    <p class="fact-source">Source: European Space Agency</p>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <h2 class="quiz-title">Test Your Solar System Knowledge</h2>
+                <div class="quiz-question" id="quizQuestion">Which planet has the most moons in our solar system?</div>
+                <div class="quiz-options" id="quizOptions">
+                    <button class="quiz-option" data-correct="false">Saturn</button>
+                    <button class="quiz-option" data-correct="true">Jupiter</button>
+                    <button class="quiz-option" data-correct="false">Uranus</button>
+                    <button class="quiz-option" data-correct="false">Neptune</button>
+                </div>
+                <div class="quiz-result" id="quizResult"></div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Solar Wonder Voyage &copy; 2024 | Explore the wonders of our solar system</p>
+        </footer>
+    </div>
+
+    <script>
+        // Category filtering
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const factCards = document.querySelectorAll('.fact-card');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const category = button.getAttribute('data-category');
+                
+                // Show/hide facts based on category
+                factCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            factCards.forEach(card => {
+                const title = card.querySelector('.fact-title').textContent.toLowerCase();
+                const content = card.querySelector('.fact-content').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Quiz functionality
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        const quizResult = document.getElementById('quizResult');
+        
+        quizOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove any existing classes
+                quizOptions.forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                
+                // Show correct/incorrect
+                if (option.getAttribute('data-correct') === 'true') {
+                    option.classList.add('correct');
+                    quizResult.textContent = "Correct! Jupiter currently has the most known moons in our solar system.";
+                    quizResult.style.color = '#4CAF50';
+                } else {
+                    option.classList.add('incorrect');
+                    quizResult.textContent = "Incorrect. The correct answer is Jupiter, which has at least 95 moons.";
+                    quizResult.style.color = '#F44336';
+                    
+                    // Also show the correct answer
+                    quizOptions.forEach(opt => {
+                        if (opt.getAttribute('data-correct') === 'true') {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }
+                
+                quizResult.style.display = 'block';
+            });
+        });
+        
+        // Add some animation to cards when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Initially set cards to be slightly transparent and translated
+        factCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Facts - Solar Wonder Voyage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0b0b2d, #1a1a4a, #2d1a4a);
+            color: white;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-bar {
+            max-width: 500px;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .fact-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #4ecdc4;
+        }
+
+        .fact-content {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .fact-source {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .featured-fact {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(78, 205, 196, 0.2));
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .featured-fact .fact-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .featured-fact .fact-content {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+
+        .quiz-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .quiz-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #4ecdc4;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .quiz-option.correct {
+            background: rgba(76, 175, 80, 0.3);
+            border: 1px solid #4CAF50;
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(244, 67, 54, 0.3);
+            border: 1px solid #F44336;
+        }
+
+        .quiz-result {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-fact {
+                padding: 25px;
+            }
+            
+            .featured-fact .fact-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Solar System Facts</h1>
+            <p class="subtitle">Discover amazing and mind-blowing facts about our cosmic neighborhood</p>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for facts...">
+            </div>
+            
+            <div class="categories">
+                <button class="category-btn active" data-category="all">All Facts</button>
+                <button class="category-btn" data-category="planets">Planets</button>
+                <button class="category-btn" data-category="sun">The Sun</button>
+                <button class="category-btn" data-category="moons">Moons</button>
+                <button class="category-btn" data-category="space">Space Phenomena</button>
+                <button class="category-btn" data-category="history">Space History</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="facts-grid" id="factsContainer">
+                <!-- Featured Fact -->
+                <div class="fact-card featured-fact" data-category="space">
+                    <div class="fact-icon">🌌</div>
+                    <h2 class="fact-title">Our Solar System's Incredible Journey</h2>
+                    <p class="fact-content">Our entire solar system is traveling at an average velocity of 828,000 km/h (514,000 mph) as it orbits the center of the Milky Way galaxy. Even at this incredible speed, it still takes about <span class="highlight">230 million years</span> to complete one orbit around the galactic center.</p>
+                    <p class="fact-source">Source: NASA Solar System Exploration</p>
+                </div>
+                
+                <!-- Regular Facts -->
+                <div class="fact-card" data-category="sun">
+                    <div class="fact-icon">☀️</div>
+                    <h3 class="fact-title">The Sun's Dominant Mass</h3>
+                    <p class="fact-content">The Sun accounts for <span class="highlight">99.86%</span> of the total mass in our entire solar system. All the planets, moons, asteroids, and comets combined make up just 0.14% of the solar system's mass.</p>
+                    <p class="fact-source">Source: NASA</p>
+                </div>
+                
+                <div class="fact-card" data-category="planets">
+                    <div class="fact-icon">🪐</div>
+                    <h3 class="fact-title">Saturn's Low Density</h3>
+                    <p class="fact-content">Saturn has such a low density that it would actually float if you could find a body of water large enough to place it in. Its density is only about 0.687 g/cm³, which is less than water's density of 1 g/cm³.</p>
+                    <p class="fact-source">Source: NASA Jet Propulsion Laboratory</p>
+                </div>
+                
+                <div class="fact-card" data-category="moons">
+                    <div class="fact-icon">🌕</div>
+                    <h3 class="fact-title">Jupiter's Many Moons</h3>
+                    <p class="fact-content">Jupiter has at least <span class="highlight">95 moons</span>, making it the planet with the most known natural satellites in our solar system. The four largest (Io, Europa, Ganymede, and Callisto) are called the Galilean moons.</p>
+                    <p class="fact-source">Source: International Astronomical Union</p>
+                </div>
+                
+                <div class="fact-card" data-category="space">
+                    <div class="fact-icon">🌠</div>
+                    <h3 class="fact-title">The Great Red Spot</h3>
+                    <p class="fact-content">Jupiter's Great Red Spot is a gigantic storm that has been raging for at least <span class="highlight">400 years</span>. This anticyclonic storm is so large that three Earths could fit inside it, though it has been shrinking in recent decades.</p>
+                    <p class="fact-source">Source: NASA Hubble Space Telescope</p>
+                </div>
+                
+                <div class="fact-card" data-category="planets">
+                    <div class="fact-icon">🪐</div>
+                    <h3 class="fact-title">Venus: The Hottest Planet</h3>
+                    <p class="fact-content">Despite Mercury being closer to the Sun, Venus is actually the hottest planet in our solar system with surface temperatures reaching <span class="highlight">465°C (870°F)</span>. This is due to its thick atmosphere of carbon dioxide and sulfuric acid clouds that create a powerful greenhouse effect.</p>
+                    <p class="fact-source">Source: NASA Planetary Fact Sheet</p>
+                </div>
+                
+                <div class="fact-card" data-category="history">
+                    <div class="fact-icon">🚀</div>
+                    <h3 class="fact-title">Voyager's Golden Record</h3>
+                    <p class="fact-content">The Voyager spacecraft carry a Golden Record containing sounds and images selected to portray the diversity of life and culture on Earth. This record is intended for any intelligent extraterrestrial life form who may find it.</p>
+                    <p class="fact-source">Source: NASA Voyager Mission</p>
+                </div>
+                
+                <div class="fact-card" data-category="moons">
+                    <div class="fact-icon">🌑</div>
+                    <h3 class="fact-title">Titan's Thick Atmosphere</h3>
+                    <p class="fact-content">Saturn's moon Titan is the only moon in the solar system with a substantial atmosphere. Its atmosphere is even thicker than Earth's and is composed primarily of nitrogen, similar to our own planet.</p>
+                    <p class="fact-source">Source: NASA Cassini Mission</p>
+                </div>
+                
+                <div class="fact-card" data-category="space">
+                    <div class="fact-icon">☄️</div>
+                    <h3 class="fact-title">The Oort Cloud</h3>
+                    <p class="fact-content">The Oort Cloud is a theoretical spherical cloud of predominantly icy planetesimals believed to surround the Sun at distances ranging from 2,000 to 200,000 AU. It is the source of long-period comets.</p>
+                    <p class="fact-source">Source: European Space Agency</p>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <h2 class="quiz-title">Test Your Solar System Knowledge</h2>
+                <div class="quiz-question" id="quizQuestion">Which planet has the most moons in our solar system?</div>
+                <div class="quiz-options" id="quizOptions">
+                    <button class="quiz-option" data-correct="false">Saturn</button>
+                    <button class="quiz-option" data-correct="true">Jupiter</button>
+                    <button class="quiz-option" data-correct="false">Uranus</button>
+                    <button class="quiz-option" data-correct="false">Neptune</button>
+                </div>
+                <div class="quiz-result" id="quizResult"></div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Solar Wonder Voyage &copy; 2024 | Explore the wonders of our solar system</p>
+        </footer>
+    </div>
+
+    <script>
+        // Category filtering
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const factCards = document.querySelectorAll('.fact-card');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const category = button.getAttribute('data-category');
+                
+                // Show/hide facts based on category
+                factCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            factCards.forEach(card => {
+                const title = card.querySelector('.fact-title').textContent.toLowerCase();
+                const content = card.querySelector('.fact-content').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Quiz functionality
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        const quizResult = document.getElementById('quizResult');
+        
+        quizOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove any existing classes
+                quizOptions.forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                
+                // Show correct/incorrect
+                if (option.getAttribute('data-correct') === 'true') {
+                    option.classList.add('correct');
+                    quizResult.textContent = "Correct! Jupiter currently has the most known moons in our solar system.";
+                    quizResult.style.color = '#4CAF50';
+                } else {
+                    option.classList.add('incorrect');
+                    quizResult.textContent = "Incorrect. The correct answer is Jupiter, which has at least 95 moons.";
+                    quizResult.style.color = '#F44336';
+                    
+                    // Also show the correct answer
+                    quizOptions.forEach(opt => {
+                        if (opt.getAttribute('data-correct') === 'true') {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }
+                
+                quizResult.style.display = 'block';
+            });
+        });
+        
+        // Add some animation to cards when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Initially set cards to be slightly transparent and translated
+        factCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
